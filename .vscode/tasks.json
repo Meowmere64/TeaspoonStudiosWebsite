@@ -6,19 +6,24 @@
         {
             "label": "build_eleventy",
             "type": "shell",
-            "command": "..\\build_site.bat",
             "problemMatcher": [],
             "group": {
                 "kind": "build",
             },
             "options": {
                 "cwd": "${workspaceFolder}/src"
-            }
+            },
+
+            "windows": {
+                "command": "..\\build_site.bat",
+            },
+            "osx": {
+                "command": "../build_site.sh",
+            },
         },
         {
             "label": "live_serve_eleventy",
             "type": "shell",
-            "command": "..\\build_site.bat --serve",
             "problemMatcher": [],
             "group": {
                 "kind": "build",
@@ -26,7 +31,14 @@
             },
             "options": {
                 "cwd": "${workspaceFolder}/src"
-            }
+            },
+
+            "windows": {
+                "command": "..\\build_site.bat --serve",
+            },
+            "osx": {
+                "command": "../build_site.sh --serve",
+            },
         }
     ]
 }
